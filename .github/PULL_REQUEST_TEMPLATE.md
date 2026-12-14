@@ -10,6 +10,17 @@
 
 -
 
+## Release summary
+
+<!--
+  1-3 plain lines for the GitHub release page: what changes for operators.
+  The PR body becomes the merge commit body, and the release publishes it.
+  Write "None" when the change cuts no release (docs only).
+  See .ai-docs/release-notes.md.
+-->
+
+-
+
 ## Linked issue
 
 Refs #
