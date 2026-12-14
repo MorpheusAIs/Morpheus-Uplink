@@ -416,6 +416,15 @@ jobs:
             echo ""
             echo "Operator guide: https://github.com/MorpheusAIs/Morpheus-Uplink/blob/main/docs/README.md"
           } > release-notes.md
+          {
+            echo ""
+            echo "---"
+            echo ""
+            echo "## 📝 Release Notes"
+            echo ""
+            git log -1 --pretty=format:%B "$GITHUB_SHA"
+            echo ""
+          } >> release-notes.md
           gh release create "${VTAG}" \
             docker-compose.secretvm.deployed.yml \
             docker-compose.generic.deployed.yml \
