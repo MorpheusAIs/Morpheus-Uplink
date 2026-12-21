@@ -7,10 +7,10 @@
 # Gateway:  http://localhost:8080          (OpenAI-compatible /v1, GUI at /gui)
 # Router:   http://localhost:8082          (only bound to localhost for debugging)
 #
-# Privacy env (L1): set / believed honored on pinned v7.19.0; live acceptance
+# Privacy env (L1): set / believed honored on pinned v8.0.0; live acceptance
 # pending. Do not market as TEE privacy.
 #
-# Lumerin pin note: tag v7.19.0 is Lumerin main (gateway caps).
+# Lumerin pin note: tag v8.0.0 is Lumerin main (gateway caps).
 # NOT Base testnet -- chain comes from env (defaults Base mainnet 8453).
 x-logging: &default-logging
   driver: json-file
@@ -20,7 +20,7 @@ x-logging: &default-logging
 
 services:
   proxy-router:
-    image: ghcr.io/morpheusais/morpheus-lumerin-node:v7.19.0@sha256:d2ab8b2c7568f51db1569ff03176c6ce0bef5037c783e97f02b031a0290c9ddf
+    image: ghcr.io/morpheusais/morpheus-lumerin-node:v8.0.0@sha256:7731814e69db5a40a9637be03369a60388e56f035cc942c0eb23817bcc4b5e82
     restart: unless-stopped
     logging: *default-logging
     init: true
