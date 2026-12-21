@@ -135,6 +135,10 @@ var nodeBlockedPaths = []string{
 	"/blockchain/sessions", "/blockchain/bids/0xabc/session", "/blockchain/models/0xabc/session",
 	"/proxy/provider/ping", "/proxy/sessions/initiate", "/PROXY/Provider/Ping/", "/proxy/provider/p%69ng",
 	"/Proxy/Sessions/Initiate/", "/proxy/sessions/%69nitiate",
+	// proxy-router v8.0.0 wallet-tx routes
+	"/blockchain/sessions/0xabc/settle", "/blockchain/Sessions/0xabc/Settle/", "/blockchain/sessions/0xabc/s%65ttle",
+	"/blockchain/providers/0xabc/payouts/target", "/blockchain/Providers/0xabc/Payouts/Target/",
+	"/BLOCKCHAIN/providers/0xabc/payouts/target", "/blockchain/providers/0xabc/payouts/t%61rget",
 	// case, trailing slash, encoded letters
 	"/BLOCKCHAIN/SEND/ETH", "/Blockchain/Send/Mor", "/blockchain/send/eth/",
 	"/blockchain/s%65nd/eth", "/blockchain/%73end/mor", "/blockchain/appr%6Fve",
@@ -160,6 +164,10 @@ var nodeWriteBlockedPaths = []string{
 	"/WALLET/", "/Wallet/PrivateKey", "/w%61llet/privateKey", "/Auth/Users/", "/%61uth/allowance/confirm",
 	"/Config/EthNode/", "/c%6Fnfig/ethNode", "/CONFIG/models/reload",
 	"/BLOCKCHAIN/Providers/", "/blockchain/m%6Fdels", "/Blockchain/BIDS",
+	// proxy-router v8.0.0 pool routes: writes blocked, reads pass
+	"/blockchain/pool", "/blockchain/pool/funders", "/blockchain/pool/funders/0xabc",
+	"/blockchain/pool/withdrawals/serve", "/blockchain/pool/locks/release",
+	"/BLOCKCHAIN/pool/", "/BlockChain/Pool/Funders/", "/blockchain/p%6Fol/locks/release",
 }
 
 var nodeWriteMethods = []string{"POST", "PUT", "PATCH", "DELETE"}
@@ -368,6 +376,12 @@ func TestNodeAllowedPathsForwardNormalized(t *testing.T) {
 		{"GET", "/node/blockchain/sessions/user", "/blockchain/sessions/user"},
 		{"GET", "/node/blockchain/sessions/0xabc", "/blockchain/sessions/0xabc"},
 		{"POST", "/node/blockchain/sessions/0xabc/close", "/blockchain/sessions/0xabc/close"},
+		{"GET", "/node/blockchain/pool", "/blockchain/pool"},
+		{"HEAD", "/node/blockchain/pool", "/blockchain/pool"},
+		{"GET", "/node/blockchain/pool/funders", "/blockchain/pool/funders"},
+		{"GET", "/node/blockchain/pool/locks", "/blockchain/pool/locks"},
+		{"GET", "/node/blockchain/pool/withdrawals", "/blockchain/pool/withdrawals"},
+		{"GET", "/node/blockchain/providers/0xabc/payouts", "/blockchain/providers/0xabc/payouts"},
 		{"GET", "/node/blockchain/providers/", "/blockchain/providers"},
 		{"GET", "/node/blockchain/provid%65rs", "/blockchain/providers"},
 		{"GET", "/node/blockchain/models", "/blockchain/models"},

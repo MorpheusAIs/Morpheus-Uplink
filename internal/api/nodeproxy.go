@@ -54,6 +54,11 @@ import (
 //	                     the stake (controller.go:700, 760-762, 888-890); Uplink opens
 //	                     its own sessions with directPayment pinned false. The open
 //	                     path also raises the MOR allowance (service.go:458).
+//	/blockchain/sessions/{id}/settle  (exact) controller.go:128 POST settle expired pool
+//	                     session (pool_maintenance): moves the pool stake and records
+//	                     provider debt.
+//	/blockchain/providers/{id}/payouts/target  (exact) controller.go:96 POST
+//	                     set_payout_target: changes where provider payouts are sent.
 //
 // Blocked for every method except GET and HEAD (reads pass through):
 //
@@ -77,6 +82,11 @@ import (
 //	                       service.go:581-593 raises the MOR allowance, then stakes
 //	/blockchain/models     (exact) controller.go:76 POST create_model:
 //	                       service.go:618-630 raises the MOR allowance, then stakes
+//	/blockchain/pool, /blockchain/pool/*  controller.go:137 POST pool/funders,
+//	                     :138 DELETE pool/funders/{id} (manage_pool_funders), :140 POST
+//	                     pool/withdrawals/serve, :142 POST pool/locks/release
+//	                     (pool_maintenance). Reads: :135-141 GET pool, pool/funders,
+//	                     pool/withdrawals, pool/locks.
 //	/blockchain/bids       (exact) controller.go:80 POST create_bid:
 //	                       service.go:726-743 raises the MOR allowance for the bid
 //	                       fee, which is not returned (Marketplace.sol:86-87)
@@ -120,9 +130,12 @@ var nodeDenyRules = []struct {
 	{[]string{"blockchain", "sessions"}, true, false},
 	{[]string{"blockchain", "bids", "*", "session"}, true, false},
 	{[]string{"blockchain", "models", "*", "session"}, true, false},
+	{[]string{"blockchain", "sessions", "*", "settle"}, true, false},
+	{[]string{"blockchain", "providers", "*", "payouts", "target"}, true, false},
 	{[]string{"blockchain", "providers"}, true, true},
 	{[]string{"blockchain", "models"}, true, true},
 	{[]string{"blockchain", "bids"}, true, true},
+	{[]string{"blockchain", "pool"}, false, true},
 }
 
 var errNodePathAmbiguous = errors.New("ambiguous path")
